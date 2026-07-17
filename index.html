@@ -1,0 +1,388 @@
+<!-- ==========================================
+     AI PROMPT LIBRARY – CYBERPUNK EDITION
+     PHASE 4 – PWA + SEO + PERFORMANCE
+     Developer : Atharv
+========================================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    
+    <!-- ===== SEO META TAGS ===== -->
+    <title>⚡ AI Prompt Library PRO – 1000+ Premium AI Prompts</title>
+    <meta name="description" content="Access 1000+ premium AI prompts for ChatGPT, Gemini, Claude & Grok. Boost your productivity with professional prompts for developers, marketers, students & businesses." />
+    <meta name="keywords" content="AI prompts, ChatGPT prompts, Gemini prompts, Claude prompts, productivity, AI tools, prompt library, AI automation" />
+    <meta name="author" content="Atharv" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://yourdomain.com/" />
+    
+    <!-- ===== OPEN GRAPH / SOCIAL ===== -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="⚡ AI Prompt Library PRO – 1000+ Premium AI Prompts" />
+    <meta property="og:description" content="Access 1000+ premium AI prompts for ChatGPT, Gemini, Claude & Grok. Boost your productivity instantly." />
+    <meta property="og:image" content="https://yourdomain.com/og-image.jpg" />
+    <meta property="og:url" content="https://yourdomain.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Prompt Library PRO – 1000+ Premium AI Prompts" />
+    <meta name="twitter:description" content="Access 1000+ premium AI prompts for ChatGPT, Gemini, Claude & Grok." />
+    
+    <!-- ===== PWA / MANIFEST ===== -->
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png" />
+    
+    <!-- ===== FAVICON ===== -->
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+    
+    <!-- ===== FONTS & ICONS ===== -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <!-- ===== CRITICAL CSS (inline) ===== -->
+    <style>
+        /* Critical CSS for fast initial render */
+        * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+        body { font-family:'Inter',sans-serif; background:#0a0a0f; color:#f0f0ff; overflow-x:hidden; min-height:100vh; }
+        #loader { position:fixed; top:0; left:0; width:100%; height:100%; background:#0a0a0f; display:flex; justify-content:center; align-items:center; z-index:999999; transition:opacity 0.5s; }
+        .loader-circle { width:80px; height:80px; border:5px solid rgba(255,255,255,0.05); border-top:5px solid #ff2d95; border-bottom:5px solid #00f5d4; border-radius:50%; animation:spin 0.8s linear infinite; box-shadow:0 0 50px rgba(255,45,149,0.3); }
+        @keyframes spin { 100% { transform:rotate(360deg); } }
+        .background { position:fixed; top:0; left:0; width:100%; height:100%; z-index:-5; background:radial-gradient(circle at 20% 30%, #1a0b2e, #0a0a0f 80%); }
+        .grid { position:absolute; width:100%; height:100%; background-image:linear-gradient(rgba(255,45,149,0.08)1px,transparent 1px),linear-gradient(90deg,rgba(0,245,212,0.08)1px,transparent 1px); background-size:50px 50px; opacity:0.6; }
+    </style>
+    
+    <!-- ===== FULL CSS (deferred) ===== -->
+    <link rel="stylesheet" href="style.css" media="all" />
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div id="loader"><div class="loader-circle"></div></div>
+
+    <!-- BACKGROUND -->
+    <div class="background">
+        <div class="grid"></div>
+        <div class="gradient one"></div>
+        <div class="gradient two"></div>
+        <div class="gradient three"></div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div id="progress"><div id="progressBar"></div></div>
+
+    <!-- OFFLINE INDICATOR -->
+    <div id="offlineIndicator" style="display:none; position:fixed; top:0; left:0; width:100%; background:#ff2d95; color:#fff; text-align:center; padding:8px; font-size:14px; z-index:999999; font-weight:600;">
+        📡 You are offline – using cached version
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <span class="logo-icon"><i class="fas fa-bolt"></i></span>
+            <h1>AI<span>.</span></h1>
+            <p>Prompt Library</p>
+        </div>
+        <nav>
+            <a href="#home" class="active"><i class="fas fa-house"></i> Home</a>
+            <a href="#library"><i class="fas fa-book"></i> Library</a>
+            <a href="#dashboard"><i class="fas fa-chart-pie"></i> Dashboard</a>
+            <a href="#personal"><i class="fas fa-user-astronaut"></i> My Library</a>
+            <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+            <a href="#" id="favoritesLink"><i class="fas fa-heart"></i> Favorites <span id="favoriteCount">(0)</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <span>v3.0 • PWA</span>
+        </div>
+    </aside>
+
+    <!-- HAMBURGER -->
+    <button id="menuToggle" class="menu-toggle"><i class="fas fa-bars"></i></button>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- HERO -->
+        <section id="home" class="hero">
+            <div class="hero-left">
+                <div class="badge"><i class="fas fa-fire"></i> Next-Gen AI Prompts</div>
+                <h1>Cyber <br />Prompt <span>Studio</span></h1>
+                <h2 id="typingSubtitle">Professional Prompts For Every AI</h2>
+                <p>Designed for developers, creators & visionaries. Unlock peak AI productivity with neon speed.</p>
+                <div class="hero-buttons">
+                    <a href="#library" class="btn primary"><i class="fas fa-rocket"></i> Explore</a>
+                    <a href="#" class="btn secondary" id="randomPromptBtn"><i class="fas fa-dice"></i> Random</a>
+                    <button id="darkMode" class="btn secondary"><i class="fas fa-moon"></i> Theme</button>
+                    <button id="installApp" class="btn secondary" style="display:none;"><i class="fas fa-download"></i> Install App</button>
+                </div>
+                <div style="margin-top:20px; font-size:13px; color:var(--text-secondary); opacity:0.6;">
+                    ⌨️ Shortcuts: <kbd>Esc</kbd> Close • <kbd>Ctrl+Shift+C</kbd> Copy • <kbd>Ctrl+Shift+F</kbd> Search
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-card">
+                    <h3><i class="fas fa-chart-simple"></i> Live Stats</h3>
+                    <div class="item"><span>Categories</span> <strong>5</strong></div>
+                    <div class="item"><span>Prompts</span> <strong id="totalPromptCount">68+</strong></div>
+                    <div class="item"><span>Compatible</span> <strong>GPT • Gemini • Claude</strong></div>
+                    <div class="item highlight">
+                        <span>🔥 Prompt of the Day</span>
+                        <strong id="potdTitle">Loading...</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEARCH & FILTERS -->
+        <section class="search-section">
+            <div class="search-box">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search prompts, tags or categories... (Ctrl+K)" autocomplete="off" />
+                </div>
+                <select id="categoryFilter">
+                    <option value="all">📂 All Categories</option>
+                    <option value="productivity">🚀 Productivity</option>
+                    <option value="business">💼 Business</option>
+                    <option value="developers">💻 Developers</option>
+                    <option value="marketing">📈 Marketing</option>
+                    <option value="education">🎓 Education</option>
+                    <option value="office">🏢 Office</option>
+                    <option value="personal">🧠 My Library</option>
+                </select>
+                <select id="difficultyFilter">
+                    <option value="all">🎯 All Levels</option>
+                    <option value="beginner">🟢 Beginner</option>
+                    <option value="intermediate">🟡 Intermediate</option>
+                    <option value="expert">🔴 Expert</option>
+                </select>
+                <select id="sortFilter">
+                    <option value="default">Sort by: Default</option>
+                    <option value="title">Sort by: Title A-Z</option>
+                    <option value="difficulty">Sort by: Difficulty</option>
+                    <option value="popular">Sort by: Popularity</option>
+                    <option value="recent">Sort by: Recent (custom)</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="stats">
+            <div class="stat-card"><h2>1000+</h2><p>Premium Prompts</p></div>
+            <div class="stat-card"><h2>5</h2><p>Categories</p></div>
+            <div class="stat-card"><h2>∞</h2><p>Custom Saves</p></div>
+            <div class="stat-card"><h2>⚡</h2><p>AI-Optimized</p></div>
+        </section>
+
+        <!-- LIBRARY -->
+        <section id="library" class="categories">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-cube"></i> PROMPT LIBRARY</span>
+                <h2>Explore Categories</h2>
+                <p>Choose a category to browse professional AI prompts.</p>
+            </div>
+            <div class="category-grid" id="categoryGrid"></div>
+            <div id="promptContainer"></div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="dashboard-section">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-chart-pie"></i> ANALYTICS</span>
+                <h2>Dashboard</h2>
+                <p>Your productivity insights at a glance.</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="stat-card"><h3 id="dashTotal">0</h3><p>Total Prompts</p></div>
+                <div class="stat-card"><h3 id="dashCustom">0</h3><p>Custom Prompts</p></div>
+                <div class="stat-card"><h3 id="dashFav">0</h3><p>Favorites</p></div>
+                <div class="stat-card"><h3 id="dashViews">0</h3><p>Total Views</p></div>
+                <div class="stat-card"><h3 id="dashCopies">0</h3><p>Total Copies</p></div>
+                <div class="stat-card"><h3 id="dashCategories">0</h3><p>Categories</p></div>
+            </div>
+            <div style="background:var(--bg-card); border-radius:20px; padding:30px; margin:20px 0;">
+                <h3 style="color:var(--neon-cyan); margin-bottom:15px;">📊 Category Distribution</h3>
+                <div id="categoryChart"></div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                <div style="background:var(--bg-card); border-radius:20px; padding:25px;">
+                    <h4 style="color:var(--neon-pink);">👁️ Most Viewed</h4>
+                    <ul id="topViewed" style="list-style:none; padding:0;"></ul>
+                </div>
+                <div style="background:var(--bg-card); border-radius:20px; padding:25px;">
+                    <h4 style="color:var(--neon-cyan);">📋 Most Copied</h4>
+                    <ul id="topCopied" style="list-style:none; padding:0;"></ul>
+                </div>
+            </div>
+            <div style="display:flex; gap:15px; flex-wrap:wrap; margin-top:30px;">
+                <button id="exportData" class="btn primary"><i class="fas fa-download"></i> Export</button>
+                <button id="importData" class="btn secondary"><i class="fas fa-upload"></i> Import</button>
+                <input type="file" id="importFileInput" accept=".json" style="display:none;">
+                <button id="exportPDF" class="btn secondary"><i class="fas fa-file-pdf"></i> Export as PDF</button>
+                <button id="clearAllData" class="btn secondary" style="background:rgba(255,0,0,0.2); border-color:red;"><i class="fas fa-trash"></i> Clear</button>
+            </div>
+        </section>
+
+        <!-- PERSONAL LIBRARY -->
+        <section id="personal" class="personal-section">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-user-astronaut"></i> MY LIBRARY</span>
+                <h2>Your Custom Prompts</h2>
+                <p>Save your own prompts locally. Never lose a great idea.</p>
+            </div>
+            <div class="personal-creator">
+                <input type="text" id="customTitle" placeholder="Prompt Title..." />
+                <textarea id="customPromptText" placeholder="Write your custom prompt here..."></textarea>
+                <select id="customCategory">
+                    <option value="personal">🧠 Personal</option>
+                    <option value="productivity">🚀 Productivity</option>
+                    <option value="business">💼 Business</option>
+                    <option value="developers">💻 Developers</option>
+                </select>
+                <button id="saveCustomPrompt" class="btn primary"><i class="fas fa-save"></i> Save</button>
+            </div>
+            <div id="customPromptContainer"></div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="about">
+            <div class="section-header">
+                <span class="section-tag">ABOUT</span>
+                <h2>Built for the Future</h2>
+                <p>A premium collection of AI prompts built for developers, students, creators, business owners.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card"><h3><i class="fas fa-bolt"></i> Premium Quality</h3><p>Every prompt manually optimized for maximum AI performance.</p></div>
+                <div class="about-card"><h3><i class="fas fa-copy"></i> Instant Copy</h3><p>Copy prompts with one click and start using them immediately.</p></div>
+                <div class="about-card"><h3><i class="fas fa-sync"></i> Lifetime Updates</h3><p>New prompt packs and categories will be added regularly.</p></div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <h2>AI Prompt Library <span>PRO</span></h2>
+            <p>1000+ Premium AI Prompts • Cyberpunk Edition</p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#library">Library</a>
+                <a href="#about">About</a>
+                <a href="#" target="_blank">GitHub</a>
+            </div>
+            <p class="copyright">© 2026 • Built with <i class="fas fa-heart" style="color:#ff2d95;"></i> by Atharv</p>
+        </footer>
+
+        <button id="scrollTop"><i class="fas fa-arrow-up"></i></button>
+    </main>
+
+    <!-- PROMPT MODAL -->
+    <div id="promptModal" class="modal">
+        <div class="modal-content">
+            <span id="closeModal"><i class="fas fa-times"></i></span>
+            <h2 id="modalTitle"></h2>
+            <div class="modal-meta" id="modalMeta"></div>
+            <textarea id="modalPrompt" readonly></textarea>
+            <div class="hero-buttons">
+                <button id="copyPrompt" class="btn primary"><i class="fas fa-copy"></i> Copy</button>
+                <button id="sharePrompt" class="btn secondary"><i class="fas fa-share-alt"></i> Share</button>
+                <button id="closePrompt" class="btn secondary">Close</button>
+                <span style="font-size:12px; color:var(--text-secondary); opacity:0.5; margin-left:auto;">⌨️ Ctrl+Shift+C</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT MODAL -->
+    <div id="editModal" class="modal">
+        <div class="modal-content" style="max-width:700px;">
+            <span id="closeEditModal"><i class="fas fa-times"></i></span>
+            <h2 style="color:var(--neon-cyan);">✏️ Edit Custom Prompt</h2>
+            <input type="text" id="editTitle" placeholder="Title" style="width:100%; padding:12px; border-radius:12px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.08); color:#fff; margin:15px 0;" />
+            <textarea id="editPrompt" placeholder="Prompt text..." style="width:100%; height:180px; padding:12px; border-radius:12px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.08); color:#fff; resize:vertical; margin-bottom:15px;"></textarea>
+            <input type="text" id="editDescription" placeholder="Description" style="width:100%; padding:12px; border-radius:12px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.08); color:#fff; margin-bottom:15px;" />
+            <select id="editCategory" style="width:100%; padding:12px; border-radius:12px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.08); color:#fff; margin-bottom:15px;">
+                <option value="personal">🧠 Personal</option>
+                <option value="productivity">🚀 Productivity</option>
+                <option value="business">💼 Business</option>
+                <option value="developers">💻 Developers</option>
+            </select>
+            <select id="editDifficulty" style="width:100%; padding:12px; border-radius:12px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.08); color:#fff; margin-bottom:15px;">
+                <option value="beginner">🟢 Beginner</option>
+                <option value="intermediate">🟡 Intermediate</option>
+                <option value="expert">🔴 Expert</option>
+            </select>
+            <input type="text" id="editTags" placeholder="Tags (comma separated)" style="width:100%; padding:12px; border-radius:12px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.08); color:#fff; margin-bottom:15px;" />
+            <div class="hero-buttons">
+                <button id="saveEdit" class="btn primary"><i class="fas fa-save"></i> Save</button>
+                <button id="cancelEdit" class="btn secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFETTI CANVAS -->
+    <canvas id="confettiCanvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:999999;"></canvas>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast">✅ Success</div>
+
+    <!-- ===== STRUCTURED DATA (JSON-LD) ===== -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI Prompt Library PRO",
+        "description": "1000+ premium AI prompts for ChatGPT, Gemini, Claude & Grok",
+        "applicationCategory": "Productivity",
+        "operatingSystem": "All",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        }
+    }
+    </script>
+
+    <!-- ===== SCRIPTS (deferred) ===== -->
+    <script src="script.js" defer></script>
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('✅ SW Registered'))
+                    .catch(err => console.log('❌ SW Error:', err));
+            });
+        }
+        
+        // Online/Offline detection
+        window.addEventListener('online', () => {
+            document.getElementById('offlineIndicator').style.display = 'none';
+            showToast('📡 Back online!', 'success');
+        });
+        window.addEventListener('offline', () => {
+            document.getElementById('offlineIndicator').style.display = 'block';
+            showToast('📡 You are offline', 'warning');
+        });
+        
+        // PWA Install prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installApp').style.display = 'flex';
+        });
+        document.getElementById('installApp').addEventListener('click', () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((result) => {
+                    if (result.outcome === 'accepted') {
+                        showToast('📱 App installed!', 'success');
+                    }
+                    document.getElementById('installApp').style.display = 'none';
+                    deferredPrompt = null;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
